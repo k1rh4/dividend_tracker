@@ -20,13 +20,24 @@ async function loadStockData(forceRefresh = false) {
     
     try {
         console.log('Fetching stock data from API...');
-        const url = forceRefresh ? 
+        let url = forceRefresh ? 
             `${API_BASE_URL}/api/stocks?force_refresh=true` : 
             `${API_BASE_URL}/api/stocks`;
+        
+        // 강제 새로고침이고 PIN이 있으면 추가
+        if (forceRefresh && sessionStorage.getItem('refreshPin')) {
+            url += `&pin=${sessionStorage.getItem('refreshPin')}`;
+        }
+        
         console.log('API URL:', url);
         const response = await fetch(url);
         
         if (!response.ok) {
+            if (response.status === 403) {
+                const error = await response.json();
+                alert('❌ PIN 번호가 올바르지 않습니다.');
+                throw new Error('PIN verification failed');
+            }
             throw new Error(`HTTP ${response.status}: ${response.statusText}`);
         }
         
@@ -51,7 +62,23 @@ async function loadStockData(forceRefresh = false) {
 
 async function refreshData() {
     console.log('강제 새로고침 시작...');
-    await loadStockData(true);  // force_refresh = true
+    
+    // PIN 입력 받기
+    const pin = await showPinDialog();
+    
+    if (!pin) {
+        alert('PIN 번호가 입력되지 않았습니다.');
+        return;
+    }
+    
+    // PIN을 localStorage에 임시 저장 (loadStockData에서 사용)
+    sessionStorage.setItem('refreshPin', pin);
+    
+    // 기존 loadStockData 함수 호출 (force_refresh = true)
+    await loadStockData(true);
+    
+    // PIN 제거
+    sessionStorage.removeItem('refreshPin');
 }
 
 async function savePortfolio() {

@@ -37,6 +37,17 @@ def get_stocks():
         # 강제 새로고침 파라미터 확인
         force_refresh = request.args.get('force_refresh', 'false').lower() == 'true'
         print(f"API called with force_refresh: {force_refresh}")
+        
+        # 강제 새로고침일 경우 PIN 검증
+        if force_refresh:
+            pin = request.args.get('pin', '')
+            if pin != PORTFOLIO_PIN:
+                return jsonify({
+                    'status': 'error',
+                    'message': 'PIN 번호가 올바르지 않습니다.'
+                }), 403
+            print("PIN verified for force refresh")
+        
         # stock_codes.json 로드
         stock_codes_path = Path('/app/data/stock_codes.json')
         with open(stock_codes_path, 'r', encoding='utf-8') as f:
