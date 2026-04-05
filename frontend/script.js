@@ -20,8 +20,8 @@ async function loadStockData(forceRefresh = false) {
     try {
         console.log('Fetching stock data from API...');
         const url = forceRefresh ? 
-            'http://localhost:5000/api/stocks?force_refresh=true' : 
-            'http://localhost:5000/api/stocks';
+            `${API_BASE_URL}/api/stocks?force_refresh=true` : 
+            `${API_BASE_URL}/api/stocks`;
         console.log('API URL:', url);
         const response = await fetch(url);
         
@@ -58,7 +58,7 @@ async function savePortfolio() {
     
     try {
         // quantities 객체를 서버로 전송
-        const response = await fetch('http://localhost:5000/api/portfolio/save', {
+        const response = await fetch(`${API_BASE_URL}/api/portfolio/save`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -85,7 +85,7 @@ async function loadPortfolio() {
     console.log('포트폴리오 불러오기 시작...');
     
     try {
-        const response = await fetch('http://localhost:5000/api/portfolio/load');
+        const response = await fetch(`${API_BASE_URL}/api/portfolio/load`);
         const result = await response.json();
         
         if (result.status === 'success') {
@@ -278,7 +278,7 @@ function updateLastUpdated() {
 // 개별 주식 새로고침 함수 (필요시 사용)
 async function refreshStock(stockCode) {
     try {
-        const response = await fetch(`http://localhost:5000/api/refresh/${stockCode}`, {
+        const response = await fetch(`${API_BASE_URL}/api/refresh/${stockCode}`, {
             method: 'POST'
         });
         

@@ -9,7 +9,7 @@ from modules.dart_api_simplified import DartAPI
 from modules.cache_manager import CacheManager
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, resources={r"/api/*": {"origins": "*"}})
 
 # 설정
 DART_API_KEY = '1d427f061bd22e87ee89f11b7f21132b413ed0f2'
