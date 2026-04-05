@@ -53,6 +53,72 @@ async function refreshData() {
     await loadStockData(true);  // force_refresh = true
 }
 
+async function savePortfolio() {
+    console.log('포트폴리오 저장 시작...');
+    
+    try {
+        // quantities 객체를 서버로 전송
+        const response = await fetch('http://localhost:5000/api/portfolio/save', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                portfolio: quantities
+            })
+        });
+        
+        const result = await response.json();
+        
+        if (result.status === 'success') {
+            alert(`✅ 포트폴리오가 저장되었습니다!\n저장 시간: ${new Date(result.saved_at).toLocaleString('ko-KR')}`);
+        } else {
+            alert(`❌ 저장 실패: ${result.message}`);
+        }
+    } catch (err) {
+        console.error('Error saving portfolio:', err);
+        alert('포트폴리오 저장 중 오류가 발생했습니다.');
+    }
+}
+
+async function loadPortfolio() {
+    console.log('포트폴리오 불러오기 시작...');
+    
+    try {
+        const response = await fetch('http://localhost:5000/api/portfolio/load');
+        const result = await response.json();
+        
+        if (result.status === 'success') {
+            if (Object.keys(result.portfolio).length === 0) {
+                alert('저장된 포트폴리오가 없습니다.');
+                return;
+            }
+            
+            // quantities 객체 업데이트
+            quantities = result.portfolio;
+            
+            // stockData가 있으면 테이블을 다시 그려서 수량 반영
+            if (stockData && stockData.length > 0) {
+                displayStockData(stockData);
+            }
+            
+            // 배당금 자동 계산
+            calculateDividends();
+            
+            const savedTime = result.saved_at ? 
+                new Date(result.saved_at).toLocaleString('ko-KR') : 
+                '알 수 없음';
+            
+            alert(`✅ 포트폴리오를 불러왔습니다!\n저장 시간: ${savedTime}`);
+        } else {
+            alert(`❌ 불러오기 실패: ${result.message}`);
+        }
+    } catch (err) {
+        console.error('Error loading portfolio:', err);
+        alert('포트폴리오 불러오기 중 오류가 발생했습니다.');
+    }
+}
+
 function displayStockData(data) {
     console.log('displayStockData called with', data.length, 'items');
     console.log('First item in display data:', data[0]?.name);

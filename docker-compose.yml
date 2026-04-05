@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   backend:
     build:
@@ -11,6 +9,7 @@ services:
     volumes:
       - ./cache:/app/cache
       - ./data:/app/data
+      - ./portfolios:/app/portfolios
       - ./backend:/app
     environment:
       - FLASK_ENV=development
@@ -35,9 +34,3 @@ services:
     depends_on:
       - backend
     restart: unless-stopped
-
-volumes:
-  cache_data:
-    driver: local
-  stock_data:
-    driver: local

@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 import json
 from pathlib import Path
 from modules.naver_crawler import NaverFinanceCrawler
-from modules.dart_api_enhanced import DartAPI
+from modules.dart_api_simplified import DartAPI
 from modules.cache_manager import CacheManager
 
 app = Flask(__name__)
@@ -63,8 +63,11 @@ def get_stocks():
                 # 1. 네이버 금융에서 기본 정보 수집
                 stock_info = naver_crawler.get_stock_info(stock_code, stock_name)
                 
-                # 2. DART에서 배당 정보 수집
-                dart_info = dart_api.get_dividend_info(info.get('corp_code')) if info.get('corp_code') else {'status': 'no_corp_code'}
+                # 2. DART에서 배당 정보 수집 (stock_code도 전달하여 수기 날짜 매칭)
+                dart_info = dart_api.get_dividend_info(
+                    info.get('corp_code'), 
+                    stock_code=stock_code
+                ) if info.get('corp_code') else {'status': 'no_corp_code'}
                 
                 # 3. 데이터 통합
                 dividend_history = stock_info.get('dividend_history', {})
@@ -123,6 +126,74 @@ def get_stocks():
         return jsonify({
             'status': 'error',
             'message': str(e)
+        }), 500
+
+@app.route('/api/portfolio/save', methods=['POST'])
+def save_portfolio():
+    """포트폴리오 저장"""
+    try:
+        data = request.json
+        portfolio_data = data.get('portfolio', {})
+        
+        if not portfolio_data:
+            return jsonify({
+                'status': 'error',
+                'message': '저장할 데이터가 없습니다.'
+            }), 400
+        
+        # 포트폴리오 파일 경로
+        portfolio_file = Path('/app/portfolios/sangsup.lee.json')
+        portfolio_file.parent.mkdir(exist_ok=True)
+        
+        # 타임스탬프와 함께 저장
+        save_data = {
+            'portfolio': portfolio_data,
+            'saved_at': datetime.now().isoformat(),
+            'version': '1.0'
+        }
+        
+        with open(portfolio_file, 'w', encoding='utf-8') as f:
+            json.dump(save_data, f, ensure_ascii=False, indent=2)
+        
+        return jsonify({
+            'status': 'success',
+            'message': '포트폴리오가 저장되었습니다.',
+            'saved_at': save_data['saved_at']
+        })
+        
+    except Exception as e:
+        return jsonify({
+            'status': 'error',
+            'message': f'저장 중 오류 발생: {str(e)}'
+        }), 500
+
+@app.route('/api/portfolio/load', methods=['GET'])
+def load_portfolio():
+    """포트폴리오 불러오기"""
+    try:
+        portfolio_file = Path('/app/portfolios/sangsup.lee.json')
+        
+        if not portfolio_file.exists():
+            return jsonify({
+                'status': 'success',
+                'portfolio': {},
+                'message': '저장된 포트폴리오가 없습니다.'
+            })
+        
+        with open(portfolio_file, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+        
+        return jsonify({
+            'status': 'success',
+            'portfolio': data.get('portfolio', {}),
+            'saved_at': data.get('saved_at'),
+            'message': '포트폴리오를 불러왔습니다.'
+        })
+        
+    except Exception as e:
+        return jsonify({
+            'status': 'error',
+            'message': f'불러오기 중 오류 발생: {str(e)}'
         }), 500
 
 @app.route('/api/refresh/<stock_code>', methods=['POST'])

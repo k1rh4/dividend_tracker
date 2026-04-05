@@ -19,8 +19,9 @@
     },
     "dart_info": {
       "status": "success",
-      "dividend_base_date": "2026-12-31",
-      "dividend_payment_date": "2027-04-30"
+      "dividend_base_date": "2025-03-28",
+      "dividend_payment_date": "2025-04-25",
+      "manually_updated": true
     },
     "dividend_yield": 4.31,
     "updated_at": "2026-04-05T03:25:15.022404"

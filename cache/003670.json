@@ -18,8 +18,9 @@
     },
     "dart_info": {
       "status": "no_data",
-      "dividend_base_date": "-",
-      "dividend_payment_date": "-"
+      "dividend_base_date": "2025-02-28",
+      "dividend_payment_date": "2025-04-25",
+      "manually_updated": true
     },
     "dividend_yield": 2.84,
     "updated_at": "2026-04-05T03:25:12.134579"
