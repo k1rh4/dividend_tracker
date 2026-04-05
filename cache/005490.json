@@ -1,0 +1,29 @@
+{
+  "stock_code": "005490",
+  "data": {
+    "name": "POSCO홀딩스",
+    "code": "005490",
+    "current_price": 347500.0,
+    "change": "",
+    "change_rate": "",
+    "dividend_history": {
+      "2023": 10000,
+      "2024": 11000,
+      "2025": 12000
+    },
+    "financials": {
+      "roe": 1.18,
+      "per": 47.43,
+      "pbr": 0.47736969
+    },
+    "dart_info": {
+      "status": "no_data",
+      "dividend_base_date": "-",
+      "dividend_payment_date": "-"
+    },
+    "dividend_yield": 3.45,
+    "updated_at": "2026-04-05T03:24:58.713689"
+  },
+  "cached_at": "2026-04-05T03:24:58.713723",
+  "expires_at": "2026-04-06T03:24:58.713725"
+}

@@ -1,0 +1,29 @@
+{
+  "stock_code": "024110",
+  "data": {
+    "name": "기업은행",
+    "code": "024110",
+    "current_price": 21350.0,
+    "change": "",
+    "change_rate": "",
+    "dividend_history": {
+      "2023": 800,
+      "2024": 900,
+      "2025": 1000
+    },
+    "financials": {
+      "roe": 7.85,
+      "per": 8.5,
+      "pbr": 0.4844443
+    },
+    "dart_info": {
+      "status": "no_corp_code",
+      "dividend_base_date": "-",
+      "dividend_payment_date": "-"
+    },
+    "dividend_yield": 4.68,
+    "updated_at": "2026-04-05T03:25:13.608706"
+  },
+  "cached_at": "2026-04-05T03:25:13.608739",
+  "expires_at": "2026-04-06T03:25:13.608740"
+}

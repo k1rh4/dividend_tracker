@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>배당주 추적기</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            width: 100%;
+            margin: 0;
+            background: white;
+            border-radius: 0;
+            box-shadow: none;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .controls {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #1e7e34;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+            font-size: 1.2em;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            padding: 0;
+            width: 100%;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+            white-space: nowrap;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+            position: sticky;
+            top: 0;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .price-positive {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        
+        .price-negative {
+            color: #007bff;
+            font-weight: bold;
+        }
+        
+        .price-neutral {
+            color: #6c757d;
+        }
+        
+        .dividend-yield {
+            font-weight: bold;
+            color: #28a745;
+        }
+        
+        .quantity-input {
+            width: 80px;
+            padding: 5px;
+            border: 1px solid #ced4da;
+            border-radius: 3px;
+            text-align: center;
+        }
+        
+        .summary {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 0;
+            border-radius: 0;
+            border: 1px solid #dee2e6;
+            border-left: none;
+            border-right: none;
+        }
+        
+        .summary h3 {
+            margin-top: 0;
+            color: #495057;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .summary-item {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+            text-align: center;
+        }
+        
+        .summary-label {
+            font-size: 0.9em;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+        
+        .summary-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #28a745;
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px 20px;
+            margin: 0;
+            border-radius: 0;
+            border: 1px solid #f5c6cb;
+            border-left: none;
+            border-right: none;
+        }
+        
+        .status-badge {
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: 500;
+        }
+        
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .financial-data {
+            font-size: 0.9em;
+            color: #6c757d;
+        }
+        
+        .sortable {
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+            transition: background-color 0.2s;
+        }
+        
+        .sortable:hover {
+            background-color: #e9ecef;
+        }
+        
+        .sort-indicator {
+            margin-left: 5px;
+            font-size: 0.8em;
+            color: #6c757d;
+            opacity: 0.5;
+        }
+        
+        .sort-indicator.active {
+            opacity: 1;
+            color: #007bff;
+        }
+        
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            th, td {
+                padding: 8px;
+                font-size: 0.9em;
+            }
+            
+            .quantity-input {
+                width: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>배당주 추적기</h1>
+            <p>네이버 금융 & DART 기반 배당 정보 (2026년 기준)</p>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-primary" onclick="refreshData()">
+                📊 데이터 새로고침
+            </button>
+            <button class="btn btn-success" onclick="calculateDividends()">
+                💰 배당금 계산
+            </button>
+            <span style="margin-left: auto; color: #6c757d; font-size: 0.9em;" id="lastUpdated"></span>
+        </div>
+        
+        <div id="loading" class="loading" style="display: none;">
+            📈 주식 데이터를 불러오는 중...
+        </div>
+        
+        <div id="error" class="error-message" style="display: none;"></div>
+        
+        <div class="table-container">
+            <table id="stockTable" style="display: none;">
+                <thead>
+                    <tr>
+                        <th class="sortable" onclick="sortTable(0)">종목명 <span class="sort-indicator">▼</span></th>
+                        <th class="sortable" onclick="sortTable(1)">코드 <span class="sort-indicator">▼</span></th>
+                        <th class="sortable" onclick="sortTable(2)">현재가 <span class="sort-indicator">▼</span></th>
+                        <th>수량</th>
+                        <th class="sortable" onclick="sortTable(3)">2026년 배당 <span class="sort-indicator">▼</span></th>
+                        <th class="sortable" onclick="sortTable(4)">2025년 배당 <span class="sort-indicator">▼</span></th>
+                        <th class="sortable" onclick="sortTable(5)">2024년 배당 <span class="sort-indicator">▼</span></th>
+                        <th class="sortable" onclick="sortTable(6)">2023년 배당 <span class="sort-indicator">▼</span></th>
+                        <th class="sortable" onclick="sortTable(7)">연배당률<br>(2026년 기준) <span class="sort-indicator">▼</span></th>
+                        <th class="sortable" onclick="sortTable(8)">PER <span class="sort-indicator">▼</span></th>
+                        <th class="sortable" onclick="sortTable(9)">PBR <span class="sort-indicator">▼</span></th>
+                        <th class="sortable" onclick="sortTable(10)">ROE <span class="sort-indicator">▼</span></th>
+                        <th class="sortable" onclick="sortTable(11)">배당 기준일 <span class="sort-indicator">▼</span></th>
+                        <th class="sortable" onclick="sortTable(12)">배당 지급일 <span class="sort-indicator">▼</span></th>
+                        <th class="sortable" onclick="sortTable(13)">올해 배당 <span class="sort-indicator">▼</span></th>
+                    </tr>
+                </thead>
+                <tbody id="stockTableBody">
+                </tbody>
+            </table>
+        </div>
+        
+        <div id="summary" class="summary" style="display: none;">
+            <h3>📋 배당금 예상 수익 & 자산 현황</h3>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-label">총 자산 (현재가 기준)</div>
+                    <div class="summary-value" id="totalAssets" style="color: #007bff; font-weight: bold; font-size: 1.2em;">0원</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">2026년 예상 배당금</div>
+                    <div class="summary-value" id="dividend2026" style="color: #28a745;">0원</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">2025년 배당금</div>
+                    <div class="summary-value" id="dividend2025">0원</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">2024년 배당금</div>
+                    <div class="summary-value" id="dividend2024">0원</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">2023년 배당금</div>
+                    <div class="summary-value" id="dividend2023">0원</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">총 보유 주식 수</div>
+                    <div class="summary-value" id="totalStocks">0주</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 전역 함수 먼저 정의
+        function sortTable(columnIndex) {
+            console.log('sortTable called with:', columnIndex);
+            if (window.mainSortTable) {
+                window.mainSortTable(columnIndex);
+            }
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "stock_code": "010950",
+  "data": {
+    "name": "S-오일",
+    "code": "010950",
+    "current_price": 111400.0,
+    "change": "",
+    "change_rate": "",
+    "dividend_history": {
+      "2023": 2500,
+      "2024": 2700,
+      "2025": 2900
+    },
+    "financials": {
+      "roe": 2.01,
+      "per": 90.34,
+      "pbr": 1.4676339
+    },
+    "dart_info": {
+      "status": "no_data",
+      "dividend_base_date": "-",
+      "dividend_payment_date": "-"
+    },
+    "dividend_yield": 2.6,
+    "updated_at": "2026-04-05T03:25:38.343342"
+  },
+  "cached_at": "2026-04-05T03:25:38.343375",
+  "expires_at": "2026-04-06T03:25:38.343376"
+}

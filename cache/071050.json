@@ -1,0 +1,29 @@
+{
+  "stock_code": "071050",
+  "data": {
+    "name": "한국금융지주",
+    "code": "071050",
+    "current_price": 212000.0,
+    "change": "",
+    "change_rate": "",
+    "dividend_history": {
+      "2023": 2200,
+      "2024": 2400,
+      "2025": 2600
+    },
+    "financials": {
+      "roe": 17.02,
+      "per": 10.18,
+      "pbr": 1.07198518
+    },
+    "dart_info": {
+      "status": "no_data",
+      "dividend_base_date": "-",
+      "dividend_payment_date": "-"
+    },
+    "dividend_yield": 1.23,
+    "updated_at": "2026-04-05T03:25:22.463979"
+  },
+  "cached_at": "2026-04-05T03:25:22.464015",
+  "expires_at": "2026-04-06T03:25:22.464016"
+}

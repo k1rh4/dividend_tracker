@@ -1,0 +1,29 @@
+{
+  "stock_code": "105560",
+  "data": {
+    "name": "KB금융",
+    "code": "105560",
+    "current_price": 145500.0,
+    "change": "",
+    "change_rate": "",
+    "dividend_history": {
+      "2023": 4000,
+      "2024": 4200,
+      "2025": 4400
+    },
+    "financials": {
+      "roe": 9.88,
+      "per": 8.5,
+      "pbr": 0.88164568
+    },
+    "dart_info": {
+      "status": "no_data",
+      "dividend_base_date": "-",
+      "dividend_payment_date": "-"
+    },
+    "dividend_yield": 3.02,
+    "updated_at": "2026-04-05T03:24:59.740907"
+  },
+  "cached_at": "2026-04-05T03:24:59.740943",
+  "expires_at": "2026-04-06T03:24:59.740944"
+}

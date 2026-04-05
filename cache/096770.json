@@ -1,0 +1,29 @@
+{
+  "stock_code": "096770",
+  "data": {
+    "name": "SK이노베이션",
+    "code": "096770",
+    "current_price": 118200.0,
+    "change": "",
+    "change_rate": "",
+    "dividend_history": {
+      "2023": 1500,
+      "2024": 1600,
+      "2025": 1700
+    },
+    "financials": {
+      "roe": 14.42,
+      "per": 90.34,
+      "pbr": 0.91129847
+    },
+    "dart_info": {
+      "status": "no_data",
+      "dividend_base_date": "-",
+      "dividend_payment_date": "-"
+    },
+    "dividend_yield": 1.44,
+    "updated_at": "2026-04-05T03:25:13.129111"
+  },
+  "cached_at": "2026-04-05T03:25:13.129145",
+  "expires_at": "2026-04-06T03:25:13.129147"
+}

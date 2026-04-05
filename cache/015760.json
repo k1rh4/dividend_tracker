@@ -1,0 +1,29 @@
+{
+  "stock_code": "015760",
+  "data": {
+    "name": "한국전력",
+    "code": "015760",
+    "current_price": 40300.0,
+    "change": "",
+    "change_rate": "",
+    "dividend_history": {
+      "2023": 1200,
+      "2024": 1300,
+      "2025": 1400
+    },
+    "financials": {
+      "roe": 19.4,
+      "per": 4.08,
+      "pbr": 0.5475035
+    },
+    "dart_info": {
+      "status": "no_data",
+      "dividend_base_date": "-",
+      "dividend_payment_date": "-"
+    },
+    "dividend_yield": 3.47,
+    "updated_at": "2026-04-05T03:25:26.445641"
+  },
+  "cached_at": "2026-04-05T03:25:26.445675",
+  "expires_at": "2026-04-06T03:25:26.445676"
+}

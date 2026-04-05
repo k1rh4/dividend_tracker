@@ -1,0 +1,30 @@
+{
+  "stock_code": "017670",
+  "data": {
+    "name": "SK텔레콤",
+    "code": "017670",
+    "current_price": 80900.0,
+    "change": "",
+    "change_rate": "",
+    "dividend_history": {
+      "2023": 1200,
+      "2024": 1300,
+      "2025": 1400,
+      "2026": 1660
+    },
+    "financials": {
+      "roe": 3.33,
+      "per": 25.05,
+      "pbr": 1.3460395
+    },
+    "dart_info": {
+      "status": "success",
+      "dividend_base_date": "2026-12-31",
+      "dividend_payment_date": "2027-04-30"
+    },
+    "dividend_yield": 2.05,
+    "updated_at": "2026-04-05T03:25:03.203996"
+  },
+  "cached_at": "2026-04-05T03:25:03.204051",
+  "expires_at": "2026-04-06T03:25:03.204054"
+}

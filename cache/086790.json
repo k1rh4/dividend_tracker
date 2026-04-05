@@ -1,0 +1,30 @@
+{
+  "stock_code": "086790",
+  "data": {
+    "name": "하나금융지주",
+    "code": "086790",
+    "current_price": 109700.0,
+    "change": "",
+    "change_rate": "",
+    "dividend_history": {
+      "2023": 3200,
+      "2024": 3400,
+      "2025": 3600,
+      "2026": 4105
+    },
+    "financials": {
+      "roe": 9.17,
+      "per": 8.5,
+      "pbr": 0.67164776
+    },
+    "dart_info": {
+      "status": "success",
+      "dividend_base_date": "2026-12-31",
+      "dividend_payment_date": "2027-04-30"
+    },
+    "dividend_yield": 3.74,
+    "updated_at": "2026-04-05T03:25:01.458722"
+  },
+  "cached_at": "2026-04-05T03:25:01.458766",
+  "expires_at": "2026-04-06T03:25:01.458769"
+}
