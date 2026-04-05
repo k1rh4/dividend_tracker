@@ -13,6 +13,7 @@ CORS(app, resources={r"/api/*": {"origins": "*"}})
 
 # 설정
 DART_API_KEY = '1d427f061bd22e87ee89f11b7f21132b413ed0f2'
+PORTFOLIO_PIN = os.getenv('PORTFOLIO_PIN', '1111')
 CACHE_DIR = Path('/app/cache')
 CACHE_DIR.mkdir(exist_ok=True)
 
@@ -167,18 +168,63 @@ def save_portfolio():
             'message': f'저장 중 오류 발생: {str(e)}'
         }), 500
 
-@app.route('/api/portfolio/load', methods=['GET'])
-def load_portfolio():
-    """포트폴리오 불러오기"""
+@app.route('/api/portfolio/list', methods=['GET'])
+def list_portfolios():
+    """포트폴리오 파일 목록 조회"""
     try:
-        portfolio_file = Path('/app/portfolios/sangsup.lee.json')
+        portfolios_dir = Path('/app/portfolios')
+        portfolios_dir.mkdir(exist_ok=True)
+        
+        portfolio_files = []
+        for file_path in portfolios_dir.glob('*.json'):
+            try:
+                with open(file_path, 'r', encoding='utf-8') as f:
+                    data = json.load(f)
+                    portfolio_files.append({
+                        'filename': file_path.name,
+                        'name': file_path.stem,
+                        'saved_at': data.get('saved_at', ''),
+                        'version': data.get('version', '1.0')
+                    })
+            except Exception as e:
+                print(f"Error reading {file_path}: {e}")
+                continue
+        
+        portfolio_files.sort(key=lambda x: x['saved_at'], reverse=True)
+        
+        return jsonify({
+            'status': 'success',
+            'portfolios': portfolio_files
+        })
+        
+    except Exception as e:
+        return jsonify({
+            'status': 'error',
+            'message': f'파일 목록 조회 중 오류 발생: {str(e)}'
+        }), 500
+
+@app.route('/api/portfolio/load', methods=['POST'])
+def load_portfolio():
+    """포트폴리오 불러오기 (PIN 확인 포함)"""
+    try:
+        data = request.json
+        filename = data.get('filename', 'sangsup.lee.json')
+        pin = data.get('pin', '')
+        
+        # PIN 확인
+        if pin != PORTFOLIO_PIN:
+            return jsonify({
+                'status': 'error',
+                'message': '잘못된 PIN 번호입니다.'
+            }), 401
+        
+        portfolio_file = Path(f'/app/portfolios/{filename}')
         
         if not portfolio_file.exists():
             return jsonify({
-                'status': 'success',
-                'portfolio': {},
-                'message': '저장된 포트폴리오가 없습니다.'
-            })
+                'status': 'error',
+                'message': '선택된 포트폴리오 파일이 없습니다.'
+            }), 404
         
         with open(portfolio_file, 'r', encoding='utf-8') as f:
             data = json.load(f)
@@ -187,7 +233,7 @@ def load_portfolio():
             'status': 'success',
             'portfolio': data.get('portfolio', {}),
             'saved_at': data.get('saved_at'),
-            'message': '포트폴리오를 불러왔습니다.'
+            'message': f'{filename} 포트폴리오를 불러왔습니다.'
         })
         
     except Exception as e:

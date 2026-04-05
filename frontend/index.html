@@ -242,6 +242,26 @@
             color: #007bff;
         }
         
+        .load-portfolio-section {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+        
+        .portfolio-select {
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            background: white;
+            min-width: 150px;
+            font-weight: 500;
+        }
+        
+        .portfolio-select:disabled {
+            background: #f8f9fa;
+            color: #6c757d;
+        }
+        
         @media (max-width: 768px) {
             .controls {
                 flex-direction: column;
@@ -278,9 +298,14 @@
             <button class="btn btn-info" onclick="savePortfolio()">
                 💾 저장하기
             </button>
-            <button class="btn btn-warning" onclick="loadPortfolio()">
-                📂 불러오기
-            </button>
+            <div class="load-portfolio-section">
+                <select class="portfolio-select" id="portfolioSelect" onchange="loadPortfolioList()">
+                    <option value="">포트폴리오 선택</option>
+                </select>
+                <button class="btn btn-warning" onclick="loadPortfolio()" disabled id="loadBtn">
+                    📂 불러오기
+                </button>
+            </div>
             <button class="btn btn-success" onclick="calculateDividends()">
                 💰 배당금 계산
             </button>

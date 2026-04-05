@@ -6,6 +6,7 @@ let sortDirection = 'asc';
 // 페이지 로드 시 초기 데이터 로드
 document.addEventListener('DOMContentLoaded', function() {
     loadStockData();
+    loadPortfolioFileList(); // 포트폴리오 파일 목록 로드
 });
 
 async function loadStockData(forceRefresh = false) {
@@ -72,6 +73,9 @@ async function savePortfolio() {
         
         if (result.status === 'success') {
             alert(`✅ 포트폴리오가 저장되었습니다!\n저장 시간: ${new Date(result.saved_at).toLocaleString('ko-KR')}`);
+            
+            // 저장 후 포트폴리오 목록 새로고침
+            await loadPortfolioFileList();
         } else {
             alert(`❌ 저장 실패: ${result.message}`);
         }
@@ -82,20 +86,43 @@ async function savePortfolio() {
 }
 
 async function loadPortfolio() {
+    const select = document.getElementById('portfolioSelect');
+    const selectedFile = select.value;
+    
+    if (!selectedFile) {
+        alert('먼저 포트폴리오를 선택해주세요.');
+        return;
+    }
+    
     console.log('포트폴리오 불러오기 시작...');
     
     try {
-        const response = await fetch(`${API_BASE_URL}/api/portfolio/load`);
+        // PIN 입력 받기
+        const pin = await showPinDialog();
+        
+        if (!pin) {
+            alert('PIN 번호가 입력되지 않았습니다.');
+            return;
+        }
+        
+        const response = await fetch(`${API_BASE_URL}/api/portfolio/load`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                filename: selectedFile,
+                pin: pin
+            })
+        });
+        
         const result = await response.json();
         
         if (result.status === 'success') {
-            if (Object.keys(result.portfolio).length === 0) {
-                alert('저장된 포트폴리오가 없습니다.');
-                return;
-            }
+            console.log('불러온 포트폴리오:', result.portfolio);
             
-            // quantities 객체 업데이트
-            quantities = result.portfolio;
+            // quantities 객체에 불러온 데이터 적용
+            quantities = {...result.portfolio};
             
             // stockData가 있으면 테이블을 다시 그려서 수량 반영
             if (stockData && stockData.length > 0) {
@@ -105,16 +132,13 @@ async function loadPortfolio() {
             // 배당금 자동 계산
             calculateDividends();
             
-            const savedTime = result.saved_at ? 
-                new Date(result.saved_at).toLocaleString('ko-KR') : 
-                '알 수 없음';
-            
-            alert(`✅ 포트폴리오를 불러왔습니다!\n저장 시간: ${savedTime}`);
+            alert(`✅ ${result.message}`);
         } else {
-            alert(`❌ 불러오기 실패: ${result.message}`);
+            alert(`❌ ${result.message}`);
         }
-    } catch (err) {
-        console.error('Error loading portfolio:', err);
+        
+    } catch (error) {
+        console.error('포트폴리오 불러오기 오류:', error);
         alert('포트폴리오 불러오기 중 오류가 발생했습니다.');
     }
 }
@@ -441,4 +465,53 @@ function updateSortIndicators() {
             }
         }
     }
+}
+
+// 포트폴리오 파일 목록 로드
+async function loadPortfolioFileList() {
+    try {
+        const response = await fetch(`${API_BASE_URL}/api/portfolio/list`);
+        const result = await response.json();
+        
+        const select = document.getElementById('portfolioSelect');
+        select.innerHTML = '<option value="">포트폴리오 선택</option>';
+        
+        if (result.status === 'success' && result.portfolios.length > 0) {
+            result.portfolios.forEach(portfolio => {
+                const option = document.createElement('option');
+                option.value = portfolio.filename;
+                option.textContent = `${portfolio.name} (${portfolio.saved_at ? new Date(portfolio.saved_at).toLocaleDateString() : '날짜 없음'})`;
+                select.appendChild(option);
+            });
+        } else {
+            const option = document.createElement('option');
+            option.value = '';
+            option.textContent = '저장된 포트폴리오가 없습니다';
+            option.disabled = true;
+            select.appendChild(option);
+        }
+        
+    } catch (error) {
+        console.error('포트폴리오 목록 로드 오류:', error);
+    }
+}
+
+// 포트폴리오 선택 변경 시
+function loadPortfolioList() {
+    const select = document.getElementById('portfolioSelect');
+    const loadBtn = document.getElementById('loadBtn');
+    
+    if (select.value) {
+        loadBtn.disabled = false;
+    } else {
+        loadBtn.disabled = true;
+    }
+}
+
+// PIN 입력 팝업
+function showPinDialog() {
+    return new Promise((resolve) => {
+        const pin = prompt('포트폴리오를 불러오려면 PIN 번호를 입력하세요:');
+        resolve(pin);
+    });
 }
