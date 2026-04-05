@@ -61,8 +61,8 @@ def get_stocks():
             print(f"Fetching new data for {stock_name} ({stock_code})")
             
             try:
-                # 1. 네이버 금융에서 기본 정보 수집
-                stock_info = naver_crawler.get_stock_info(stock_code, stock_name)
+                # 1. 네이버 금융에서 기본 정보 수집 (force_refresh 전달)
+                stock_info = naver_crawler.get_stock_info(stock_code, stock_name, force_refresh)
                 
                 # 2. DART에서 배당 정보 수집 (stock_code도 전달하여 수기 날짜 매칭)
                 dart_info = dart_api.get_dividend_info(
